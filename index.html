@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent a Pessimist · Business continuity for Swiss SMEs</title>
+<meta name="description" content="We go through your business with you and find out what could bring it to a halt. For Swiss SMEs.">
+<meta name="theme-color" content="#14293D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314293D'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%238FB8E0' stroke-width='3' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%238FB8E0' stroke-width='3'/%3E%3Ccircle cx='45' cy='21' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rent a Pessimist">
+<meta property="og:title" content="Rent a Pessimist · Business continuity for Swiss SMEs">
+<meta property="og:description" content="We go through your business with you and find out what could bring it to a halt. For Swiss SMEs.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14293D;
+    --navy-deep:#0D1D2C;
+    --navy-line:#26425F;
+    --cream:#F7F4EC;
+    --cream-line:#E3DDCE;
+    --paper-line:#EFEBE1;
+    --ink:#0E1E30;
+    --blue:#2E6FB2;
+    --blue-dark:#1F4F82;
+    --blue-tint:#E8F0F9;
+    --blue-soft:#8FB8E0;
+    --muted-on-cream:#5C6673;
+    --muted-on-white:#4A5462;
+    --muted-on-navy:#9DB0C4;
+    --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Courier New',monospace;
+    --serif:'Libre Caslon Text',Georgia,'Times New Roman',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+  }
+  body{
+    background:var(--navy);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+
+  /* ---------- two-column layout ---------- */
+  .split{display:flex;flex-wrap:wrap;gap:40px 72px;}
+  .split-side{flex:1 1 260px;min-width:0;max-width:340px;}
+  .split-main{flex:999 1 520px;min-width:0;}
+
+  /* ---------- header ---------- */
+  header{
+    background:var(--navy);
+    position:sticky;top:0;z-index:10;
+    border-bottom:1px solid var(--navy-line);
+  }
+  .header-inner{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:20px;padding-bottom:20px;gap:16px;flex-wrap:wrap;
+  }
+  .wordmark{
+    font-family:var(--mono);font-size:13.5px;font-weight:500;color:#FFFFFF;
+    letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
+  }
+  .header-link{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted-on-navy);
+    letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
+    transition:color .15s ease;
+  }
+  .header-link:hover{color:#fff;}
+  .header-nav{display:flex;align-items:center;gap:24px;}
+  .lang{display:flex;gap:12px;}
+  .lang a{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:0.08em;
+    color:var(--muted-on-navy);text-decoration:none;transition:color .15s ease;
+  }
+  .lang a:hover,.lang a[aria-current="page"]{color:#fff;}
+  .lang a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--blue-soft);}
+
+  /* ---------- hero (navy) ---------- */
+  .hero{background:var(--navy);color:#fff;padding:120px 0 112px;position:relative;overflow:hidden;}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(900px 420px at 85% -10%, rgba(46,111,178,0.22), transparent 65%);
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--blue-soft);
+    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:32px;
+  }
+  h1{
+    font-weight:700;
+    font-size:clamp(36px,5.5vw,64px);
+    line-height:1.08;letter-spacing:-0.03em;color:#fff;
+    max-width:19ch;text-wrap:balance;
+  }
+  .h1-accent{color:var(--blue-soft);}
+  .hero-sub{
+    margin-top:30px;font-size:20px;color:var(--muted-on-navy);
+    max-width:32em;line-height:1.65;
+  }
+  .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;font-size:15px;font-weight:600;
+    text-decoration:none;padding:15px 30px;border-radius:8px;
+    border:1.5px solid transparent;
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-light{background:#fff;color:var(--navy);}
+  .btn-light:hover{background:var(--cream);}
+  .btn-outline-light{border-color:var(--navy-line);color:#fff;}
+  .btn-outline-light:hover{border-color:var(--blue-soft);color:var(--blue-soft);}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .hero .wrap > *{animation:rise .55s ease-out both;}
+  .hero .wrap > *:nth-child(2){animation-delay:.08s;}
+  .hero .wrap > *:nth-child(3){animation-delay:.16s;}
+  .hero .wrap > *:nth-child(4){animation-delay:.24s;}
+
+  /* ---------- alternating sections ---------- */
+  section{padding:104px 0;}
+  .on-cream{background:var(--cream);color:var(--ink);}
+  .on-navy{background:var(--navy);color:#fff;}
+  .section-label{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;
+    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:24px;
+  }
+  .section-label::before{
+    content:"";display:inline-block;width:22px;height:1px;
+    background:currentColor;opacity:.55;vertical-align:middle;margin-right:10px;
+  }
+  .on-cream .section-label{color:var(--blue);}
+  .on-navy .section-label{color:var(--blue-soft);}
+  h2{
+    font-weight:700;font-size:clamp(28px,3.6vw,40px);
+    line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px;
+  }
+  .on-navy h2{color:#fff;}
+  .lede{font-size:18px;}
+  .lede + .lede{margin-top:16px;}
+  .on-navy .lede{color:var(--muted-on-navy);}
+  .side-text{font-size:17px;}
+  .on-navy .side-text{color:var(--muted-on-navy);}
+
+  /* ---------- why the name (cream) ---------- */
+  .name-grid{display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center;}
+  .name-grid > *{flex:1 1 380px;min-width:0;}
+  .dict{
+    background:#FFFDF8;border:1px solid var(--cream-line);border-radius:4px;
+    padding:34px 36px 28px;font-family:var(--serif);color:var(--ink);
+    box-shadow:0 10px 30px rgba(10,27,46,0.05);
+  }
+  .dict-word{font-weight:700;font-size:clamp(40px,4.4vw,48px);line-height:1.1;}
+  .dict-meta{margin-top:10px;font-size:17px;color:var(--muted-on-cream);display:flex;gap:10px;flex-wrap:wrap;}
+  .dict-pos{font-style:italic;}
+  .dict-senses{list-style:none;margin-top:20px;border-top:3px double #D8D0BE;}
+  .dict-senses li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:16px 0 2px;}
+  .dict-n{font-size:17px;font-weight:700;}
+  .dict-senses p{font-size:17.5px;line-height:1.55;}
+  .dict-tag{font-variant:small-caps;letter-spacing:0.04em;color:var(--blue);}
+
+  /* ---------- illustrations ---------- */
+  .illo{display:block;width:100%;height:auto;}
+  .illo-cloud{margin-top:56px;}
+  .illo-cloud-compact{display:none;}
+  .illo-till{max-width:340px;margin-top:44px;}
+
+  /* ---------- questions (navy) ---------- */
+  .q-list{border-top:1px solid var(--navy-line);}
+  .q-item{
+    padding:22px 0;border-bottom:1px solid var(--navy-line);
+    display:grid;grid-template-columns:44px 1fr;gap:0 16px;align-items:baseline;
+  }
+  .q-n{font-family:var(--mono);font-size:12.5px;color:var(--blue-soft);}
+  .q-main{font-size:19px;font-weight:600;color:#fff;letter-spacing:-0.01em;}
+  .q-kicker{margin-top:16px;font-size:16.5px;color:var(--muted-on-navy);}
+  .q-list + .q-kicker{margin-top:28px;}
+  .q-kicker strong{color:#fff;font-weight:600;}
+
+  /* ---------- steps ---------- */
+  .method{border-top:1px solid var(--cream-line);}
+  .step{
+    display:grid;grid-template-columns:56px 1fr;gap:20px;
+    padding:26px 0;border-bottom:1px solid var(--cream-line);
+  }
+  .step-code{font-family:var(--mono);font-size:13px;color:var(--blue);padding-top:3px;letter-spacing:0.08em;}
+  .step h3{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .step p{font-size:16px;color:var(--muted-on-cream);}
+  .after-steps{margin-top:26px;font-size:16.5px;color:var(--muted-on-cream);}
+  .how-side{display:flex;flex-direction:column;gap:40px;}
+  .audience{
+    background:#FFFFFF;border:1px solid var(--cream-line);border-radius:12px;
+    padding:24px 26px;
+  }
+  .audience-label{
+    font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:10px;
+  }
+  .audience-text{color:var(--muted-on-white);font-size:15.5px;line-height:1.65;}
+
+  /* ---------- what you get (navy) ---------- */
+  .result-grid{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start;}
+  .result-side{flex:1 1 320px;min-width:0;max-width:400px;}
+  .result-main{flex:999 1 520px;min-width:0;}
+  .result-head h2{margin-bottom:36px;}
+  .map-panel{border-radius:14px;overflow:hidden;border:1px solid var(--navy-line);margin-bottom:72px;line-height:0;}
+  .illo-map{display:block;width:100%;height:auto;}
+  .illo-map-tall{display:none;}
+  .map-panel text{font-family:var(--sans);}
+  .map-panel text.m{font-family:var(--mono);}
+  .deliverable + .deliverable{margin-top:24px;}
+  .deliverable h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:6px;}
+  .deliverable p{font-size:16px;color:var(--muted-on-navy);}
+
+  /* map outline (illustration only, no example content) */
+  .sample{display:flex;flex-direction:column;}
+  .sample-mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;}
+  .mapdoc{
+    background:#fff;color:var(--ink);border-radius:10px;
+    padding:28px 30px 52px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .mapdoc-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+    gap:12px 24px;padding-bottom:18px;border-bottom:1px solid var(--cream-line);
+  }
+  .mapdoc-kicker{display:block;color:var(--blue);letter-spacing:0.14em;}
+  .mapdoc-meta{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted-on-cream);}
+  .bar{display:block;height:8px;border-radius:4px;background:#ECE7DB;}
+  .bar-dark{height:9px;background:#CFC7B6;}
+  .bar-tag{height:18px;background:var(--blue-tint);}
+  .bar-title{width:200px;max-width:100%;height:14px;margin-top:10px;background:#D9D2C3;}
+  .bar-rec{background:var(--cream-line);}
+  .grid4,.grid3{display:grid;column-gap:14px;align-items:center;}
+  .grid4{grid-template-columns:1.3fr 1fr 1fr 1fr;}
+  .grid3{grid-template-columns:2.3fr 1fr 1fr;}
+  .grid-head{
+    margin-top:22px;align-items:end;
+    font-family:var(--mono);font-size:10.5px;line-height:1.35;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--muted-on-cream);
+  }
+  .grid-head span{padding-bottom:8px;border-bottom:1px solid var(--cream-line);hyphens:auto;overflow-wrap:break-word;}
+  .grid-body > div{padding:14px 0;border-bottom:1px solid var(--paper-line);}
+  .grid-body > div.tag-cell{padding:10px 0;}
+  .mapdoc-rec{margin-top:20px;padding:16px 18px;border-radius:8px;background:var(--cream);display:flex;flex-direction:column;gap:10px;}
+  .mapdoc-rec .sample-mono{font-size:10.5px;color:var(--blue);}
+  .mapdoc-foot{
+    margin-top:20px;display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted-on-cream);
+  }
+  .mapdoc-foot .bar{flex:0 1 180px;}
+  .sheet{
+    align-self:flex-end;width:52%;min-width:250px;margin:-26px 18px 0 0;position:relative;
+    background:var(--cream);color:var(--ink);border-radius:10px;padding:22px 24px 26px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;}
+  .sheet-head .sample-mono:first-child{color:var(--blue);letter-spacing:0.14em;}
+  .stamp{
+    font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.16em;color:var(--blue-dark);
+    border:1.5px solid var(--blue-dark);border-radius:4px;padding:3px 8px;transform:rotate(-4deg);
+  }
+  .sheet-row{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted-on-cream);}
+  .sheet-row + .sheet-row{margin-top:12px;}
+  .sheet-row .bar{background:var(--cream-line);}
+
+  /* limits + promise */
+  .limits-row{margin-top:72px;display:flex;flex-wrap:wrap;gap:24px;}
+  .limits,.promise{flex:1 1 360px;min-width:0;padding:28px 30px;border-radius:12px;border:1px solid var(--navy-line);}
+  .limits h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;}
+  .limits p{font-size:16px;color:var(--muted-on-navy);}
+  .promise{background:var(--navy-deep);}
+  .promise p{font-size:16.5px;color:#DCE6F0;}
+
+  /* ---------- about (cream) ---------- */
+  .about-grid{align-items:center;}
+  .about-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;}
+
+  /* ---------- contact (navy) ---------- */
+  .contact{padding-bottom:112px;position:relative;overflow:hidden;}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:32px 72px;align-items:flex-end;}
+  .contact-grid > *:first-child{flex:1 1 420px;min-width:0;}
+  .contact-actions{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start;}
+  .contact-actions .hero-cta{margin-top:0;}
+  .contact-meta{font-family:var(--mono);font-size:13px;color:var(--muted-on-navy);letter-spacing:0.04em;}
+
+  footer{
+    background:var(--navy-deep);padding:30px 0 44px;
+    border-top:1px solid var(--navy-line);
+  }
+  .footer-inner{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12.5px;color:var(--muted-on-navy);letter-spacing:0.05em;
+  }
+
+  /* ---------- texture and motion ---------- */
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(38,66,95,.6) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(38,66,95,.6) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.22;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 32%,#000 68%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 32%,#000 68%,transparent 100%);
+  }
+  .sonar{
+    position:absolute;top:50%;right:-170px;width:640px;height:640px;
+    transform:translateY(-50%);pointer-events:none;opacity:.55;
+  }
+  .sonar-sweep{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(143,184,224,.15), transparent 60deg, transparent 360deg);
+    animation:sweep 14s linear infinite;
+  }
+  .sonar svg{position:absolute;inset:0;width:100%;height:100%;}
+  .sonar .ring{fill:none;stroke:rgba(143,184,224,.20);stroke-width:1;}
+  .sonar .axis{stroke:rgba(143,184,224,.09);stroke-width:1;}
+  .sonar .blip{fill:var(--blue-soft);opacity:0;animation:blip 14s ease-out infinite;}
+  .sonar .b2{animation-delay:4.6s;}
+  .sonar .b3{animation-delay:9.3s;}
+  @keyframes sweep{to{transform:rotate(360deg);}}
+  @keyframes blip{0%{opacity:0;}4%{opacity:.9;}26%{opacity:0;}100%{opacity:0;}}
+  .contact::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(38,66,95,.6) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(38,66,95,.6) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.16;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%,#000 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 45%,#000 100%);
+  }
+  .contact .wrap{position:relative;z-index:1;}
+  .will-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .will-reveal.revealed{opacity:1;transform:none;}
+
+  @media (max-width:900px){
+    .sonar{display:none;}
+    .split-side,.result-side{max-width:none;}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 24px;}
+    .wordmark{font-size:12.5px;letter-spacing:0.1em;}
+    .header-nav{gap:16px;}
+    .lang{gap:9px;}
+    .hero{padding:78px 0 70px;}
+    section{padding:68px 0;}
+    .step{grid-template-columns:1fr;gap:6px;}
+    .step-code{padding-top:0;}
+    .dict{padding:24px 22px 18px;}
+    .dict-word{font-size:34px;}
+    .dict-meta{margin-top:8px;font-size:15px;}
+    .dict-senses{margin-top:16px;}
+    .dict-senses li{grid-template-columns:20px 1fr;gap:8px;padding-top:12px;}
+    .dict-n{font-size:15px;}
+    .dict-senses p{font-size:15.5px;}
+    .name-grid{gap:32px;}
+    .illo-cloud{margin-top:36px;}
+    .illo-cloud-wide{display:none;}
+    .illo-cloud-compact{display:block;}
+    .illo-till{margin-top:32px;}
+    .map-panel{margin-bottom:48px;}
+    .illo-map-wide{display:none;}
+    .illo-map-tall{display:block;}
+    .mapdoc{padding:22px 20px 48px;}
+        .sheet{width:auto;margin:-26px 10px 0 24px;}
+    .limits-row{margin-top:48px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Rent&nbsp;a&nbsp;Pessimist</a>
+    <nav class="header-nav" aria-label="Language and contact">
+      <div class="lang"><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="fr/" hreflang="fr" lang="fr">FR</a></div>
+      <a class="header-link" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="sonar" aria-hidden="true">
+      <div class="sonar-sweep"></div>
+      <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+        <circle class="ring" cx="320" cy="320" r="85"/>
+        <circle class="ring" cx="320" cy="320" r="160"/>
+        <circle class="ring" cx="320" cy="320" r="235"/>
+        <circle class="ring" cx="320" cy="320" r="310"/>
+        <line class="axis" x1="320" y1="10" x2="320" y2="630"/>
+        <line class="axis" x1="10" y1="320" x2="630" y2="320"/>
+        <circle class="blip" cx="404" cy="242" r="4"/>
+        <circle class="blip b2" cx="218" cy="384" r="4"/>
+        <circle class="blip b3" cx="374" cy="442" r="4"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow">For Swiss SMEs</p>
+      <h1>What would we actually do <span class="h1-accent">if…?</span></h1>
+      <p class="hero-sub">Many business owners have this question somewhere in the back of their mind. We help you answer it while everything still runs.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#contact">Book a first conversation</a>
+        <a class="btn btn-outline-light" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="on-cream" id="name">
+    <div class="wrap">
+      <p class="section-label">Why the name</p>
+    </div>
+    <div class="wrap name-grid">
+      <div class="dict">
+        <p class="dict-word">pes·si·mist</p>
+        <p class="dict-meta"><span>/ˈpesɪmɪst/</span><span class="dict-pos">noun</span></p>
+        <ol class="dict-senses">
+          <li><span class="dict-n">1</span><p>Someone who expects things to go wrong.</p></li>
+          <li><span class="dict-n">2</span><p><span class="dict-tag">our definition</span> Someone who thinks ahead about what could go wrong, and is better prepared because of it.</p></li>
+        </ol>
+      </div>
+      <div>
+        <p class="lede">Caroline has been called a pessimist her whole life, because she sees risks everywhere. And she does see a lot of them. But she also thinks ahead about them, so when something happens, she's better prepared. Business continuity management is the same thing for a business: thinking ahead about what could go wrong and preparing for it, so the business keeps going.</p>
+        <p class="lede">Big companies have whole departments for this. Many small ones have nobody. Renting a pessimist is the next best thing: an outside set of eyes that helps you see what might go wrong before it does, and work out what to do about it.</p>
+      </div>
+    </div>
+    <!-- Illustration: the cloud. The wide version shows on larger screens, the compact one on phones. -->
+    <div class="wrap">
+      <svg class="illo illo-cloud illo-cloud-wide" viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sunny day. One person stands under an open umbrella, another walks by without one. Far off on the right, a single small cloud.">
+        <g fill="none" stroke="#14293D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="40" y1="250" x2="1000" y2="250"/>
+          <circle cx="520" cy="64" r="22"/>
+          <line x1="552" y1="64" x2="562" y2="64"/>
+          <line x1="478" y1="64" x2="488" y2="64"/>
+          <line x1="520" y1="22" x2="520" y2="32"/>
+          <line x1="520" y1="96" x2="520" y2="106"/>
+          <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
+          <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
+          <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
+          <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
+          <path d="M176 112 Q224 52 272 112"/>
+          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
+          <line x1="224" y1="74" x2="224" y2="82"/>
+          <line x1="224" y1="112" x2="224" y2="186"/>
+          <circle cx="200" cy="150" r="11" fill="#F7F4EC"/>
+          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#F7F4EC"/>
+          <line x1="192" y1="222" x2="192" y2="250"/>
+          <line x1="208" y1="222" x2="208" y2="250"/>
+          <line x1="211" y1="174" x2="224" y2="186"/>
+          <circle cx="420" cy="160" r="11"/>
+          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
+          <line x1="414" y1="220" x2="411" y2="250"/>
+          <line x1="426" y1="220" x2="431" y2="250"/>
+          <line x1="411" y1="184" x2="403" y2="206"/>
+          <line x1="429" y1="184" x2="438" y2="205"/>
+        </g>
+        <g fill="none" stroke="#2E6FB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="236" y1="144" x2="880" y2="92" stroke-width="1.5" stroke-dasharray="2 9" opacity="0.45"/>
+          <circle cx="931" cy="86" r="42" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="931" cy="86" r="64" stroke-width="1.5" opacity="0.25"/>
+          <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#E8F0F9"/>
+        </g>
+      </svg>
+      <svg class="illo illo-cloud illo-cloud-compact" viewBox="150 0 570 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sunny day. One person stands under an open umbrella, another walks by without one. Far off on the right, a single small cloud.">
+        <g fill="none" stroke="#14293D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="160" y1="250" x2="710" y2="250"/>
+          <g transform="translate(-90 0)">
+            <circle cx="520" cy="64" r="22"/>
+            <line x1="552" y1="64" x2="562" y2="64"/>
+            <line x1="478" y1="64" x2="488" y2="64"/>
+            <line x1="520" y1="22" x2="520" y2="32"/>
+            <line x1="520" y1="96" x2="520" y2="106"/>
+            <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
+            <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
+            <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
+            <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
+          </g>
+          <path d="M176 112 Q224 52 272 112"/>
+          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
+          <line x1="224" y1="74" x2="224" y2="82"/>
+          <line x1="224" y1="112" x2="224" y2="186"/>
+          <circle cx="200" cy="150" r="11" fill="#F7F4EC"/>
+          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#F7F4EC"/>
+          <line x1="192" y1="222" x2="192" y2="250"/>
+          <line x1="208" y1="222" x2="208" y2="250"/>
+          <line x1="211" y1="174" x2="224" y2="186"/>
+          <circle cx="420" cy="160" r="11"/>
+          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
+          <line x1="414" y1="220" x2="411" y2="250"/>
+          <line x1="426" y1="220" x2="431" y2="250"/>
+          <line x1="411" y1="184" x2="403" y2="206"/>
+          <line x1="429" y1="184" x2="438" y2="205"/>
+        </g>
+        <g fill="none" stroke="#2E6FB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="236" y1="144" x2="582" y2="92" stroke-width="2" stroke-dasharray="2 9" opacity="0.45"/>
+          <g transform="translate(-300 0)">
+            <circle cx="931" cy="86" r="42" stroke-width="2" opacity="0.5"/>
+            <circle cx="931" cy="86" r="64" stroke-width="2" opacity="0.25"/>
+            <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#E8F0F9"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="on-navy" id="questions">
+    <div class="wrap split">
+      <div class="split-side">
+        <p class="section-label">Our questions</p>
+        <h2>Questions like these</h2>
+        <p class="side-text">We look at how your business actually runs and ask about it. For example:</p>
+        <!-- Illustration: Saturday at the till -->
+        <svg class="illo illo-till" viewBox="0 50 340 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A shop counter with a card terminal whose screen is dark. A queue of customers waits, each holding a card.">
+          <g fill="none" stroke="#8FB8E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="0" y1="190" x2="340" y2="190"/>
+            <circle cx="42" cy="94" r="9"/>
+            <path d="M33 108 Q42 103 51 108 L52 130 L32 130 Z"/>
+            <line x1="50" y1="114" x2="64" y2="112"/>
+            <rect x="20" y="130" width="98" height="60" fill="#0D1D2C"/>
+            <line x1="14" y1="130" x2="124" y2="130" stroke-width="2.5"/>
+            <g transform="translate(166,190)">
+              <circle cx="0" cy="-80" r="9"/>
+              <path d="M-9 -66 Q0 -71 9 -66 L11 -24 L-11 -24 Z"/>
+              <line x1="-5" y1="-24" x2="-5" y2="0"/>
+              <line x1="5" y1="-24" x2="5" y2="0"/>
+              <line x1="-8" y1="-58" x2="-17" y2="-48"/>
+              <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
+            </g>
+            <g transform="translate(212,190) scale(1.08)">
+              <circle cx="0" cy="-80" r="9"/>
+              <path d="M-9 -66 Q0 -71 9 -66 L11 -24 L-11 -24 Z"/>
+              <line x1="-5" y1="-24" x2="-5" y2="0"/>
+              <line x1="5" y1="-24" x2="5" y2="0"/>
+              <line x1="-8" y1="-58" x2="-17" y2="-48"/>
+              <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
+            </g>
+            <g transform="translate(258,190) scale(0.93)">
+              <circle cx="0" cy="-80" r="9"/>
+              <path d="M-9 -66 Q0 -71 9 -66 L11 -24 L-11 -24 Z"/>
+              <line x1="-5" y1="-24" x2="-5" y2="0"/>
+              <line x1="5" y1="-24" x2="5" y2="0"/>
+              <line x1="-8" y1="-58" x2="-17" y2="-48"/>
+              <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
+            </g>
+            <g transform="translate(304,190) scale(1.03)">
+              <circle cx="0" cy="-80" r="9"/>
+              <path d="M-9 -66 Q0 -71 9 -66 L11 -24 L-11 -24 Z"/>
+              <line x1="-5" y1="-24" x2="-5" y2="0"/>
+              <line x1="5" y1="-24" x2="5" y2="0"/>
+              <line x1="-8" y1="-58" x2="-17" y2="-48"/>
+              <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
+            </g>
+            <g transform="translate(350,190)">
+              <circle cx="0" cy="-80" r="9"/>
+              <path d="M-9 -66 Q0 -71 9 -66 L11 -24 L-11 -24 Z"/>
+              <line x1="-5" y1="-24" x2="-5" y2="0"/>
+              <line x1="-8" y1="-58" x2="-17" y2="-48"/>
+              <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
+            </g>
+          </g>
+          <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="79" cy="114" r="30" stroke-width="1.5" opacity="0.45"/>
+            <circle cx="79" cy="114" r="46" stroke-width="1.5" opacity="0.2"/>
+            <rect x="66" y="98" width="26" height="32" rx="4" fill="#14293D"/>
+            <rect x="70" y="103" width="18" height="10" rx="1.5" fill="#0D1D2C"/>
+            <g fill="#FFFFFF" stroke="none">
+              <circle cx="73" cy="119" r="1.3"/>
+              <circle cx="79" cy="119" r="1.3"/>
+              <circle cx="85" cy="119" r="1.3"/>
+              <circle cx="73" cy="125" r="1.3"/>
+              <circle cx="79" cy="125" r="1.3"/>
+              <circle cx="85" cy="125" r="1.3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="split-main">
+        <div class="q-list">
+          <div class="q-item">
+            <span class="q-n">01</span>
+            <p class="q-main">The power is out until tomorrow evening. What still works?</p>
+          </div>
+          <div class="q-item">
+            <span class="q-n">02</span>
+            <p class="q-main">On a full Saturday the card terminal stops working. What happens at the till?</p>
+          </div>
+          <div class="q-item">
+            <span class="q-n">03</span>
+            <p class="q-main">A cyberattack locks your computers tonight. Which data would be gone for good?</p>
+          </div>
+          <div class="q-item">
+            <span class="q-n">04</span>
+            <p class="q-main">You're in hospital for six weeks. Who pays the wages?</p>
+          </div>
+          <div class="q-item">
+            <span class="q-n">05</span>
+            <p class="q-main">Which risk does everyone in your business know about, and nobody brings up?</p>
+          </div>
+        </div>
+        <p class="q-kicker"><strong>The first answer is rarely the whole story.</strong> That's where our follow-up questions come in.</p>
+        <p class="q-kicker">Trouble often starts small. Two minor problems on the same day can be enough to bring a business to a halt. We look for those combinations too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-cream" id="how">
+    <div class="wrap split">
+      <div class="split-side how-side">
+        <div>
+          <p class="section-label">How it works</p>
+          <h2>From a first conversation to your own plan</h2>
+        </div>
+        <div class="audience">
+          <p class="audience-label">Who this is for</p>
+          <p class="audience-text">Swiss SMEs in any sector. You can't afford to employ someone full time for this, but you think preparing for a crisis is worth it. Maybe you've known for a while that you should do something about it and just haven't found the time. Or you'd like to start but don't know where. Then we're a good fit.</p>
+        </div>
+      </div>
+      <div class="split-main">
+        <div class="method">
+          <div class="step">
+            <div class="step-code">01</div>
+            <div>
+              <h3>First conversation</h3>
+              <p>30 to 45 minutes, free, by phone or video. We get to know your business and decide together whether working together makes sense.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-code">02</div>
+            <div>
+              <h3>Preparation</h3>
+              <p>Before we come, we look at your sector and what usually goes wrong there.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-code">03</div>
+            <div>
+              <h3>One day on site</h3>
+              <p>In the morning we go through your business with you: what it needs to keep running, from people and premises to IT, suppliers and money. Where answers stay vague, we ask again. In the afternoon we spend two to three hours with your team, if you have one, and go through a few situations as if they had already happened. Staff often see things the owner doesn't.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-code">04</div>
+            <div>
+              <h3>The map</h3>
+              <p>We write down what we found, add our recommendations and send it to you about a week later, so you can read it in peace.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-code">05</div>
+            <div>
+              <h3>Decisions</h3>
+              <p>We meet again for two to three hours, on site or by video. You correct the map. Then we go through what matters most and you decide what you would do if it stopped.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-code">06</div>
+            <div>
+              <h3>Your plan</h3>
+              <p>We write your decisions into a short plan and send it to you.</p>
+            </div>
+          </div>
+        </div>
+        <p class="after-steps">If you like, we come back after six months or a year, or we run an exercise to test your plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-navy" id="result">
+    <div class="wrap">
+      <div class="result-head">
+        <p class="section-label">What you get</p>
+        <h2>A map of your business and a plan</h2>
+      </div>
+      <!-- Illustration: the map and the plan. The wide version shows on larger screens, the tall one on phones. -->
+      <div class="map-panel">
+        <svg class="illo-map illo-map-wide" viewBox="0 0 1040 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A business in the middle, linked to what it depends on: people, power, IT and data, money, infrastructure and suppliers. The link to the suppliers is marked as stopped. A bright line starts after the stop sign and leads to another supplier with a tick, labelled the plan: what you do instead.">
+          <rect x="0" y="0" width="1040" height="460" fill="#14293D"/>
+          <circle cx="400" cy="236" r="86" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.42"/>
+          <circle cx="400" cy="236" r="158" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.3"/>
+          <circle cx="400" cy="236" r="230" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.2"/>
+          <circle cx="400" cy="236" r="302" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.13"/>
+          <line x1="400" y1="236" x2="214" y2="112" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="400" y1="236" x2="400" y2="62" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="400" y1="236" x2="586" y2="112" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="400" y1="236" x2="214" y2="360" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="400" y1="236" x2="400" y2="410" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="400" y1="236" x2="594" y2="236" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="642" y1="236" x2="770" y2="236" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.4" stroke-dasharray="2 8"/>
+          <path d="M637 236 C710 236 652 392 718 392" fill="none" stroke="#F7F4EC" stroke-width="14" stroke-linecap="round" opacity="0.14"/>
+          <path d="M637 236 C710 236 652 392 718 392" fill="none" stroke="#F7F4EC" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="716,383 732,392 716,401" fill="#F7F4EC"/>
+          <circle cx="400" cy="236" r="60" fill="#1B3654"/>
+          <circle cx="400" cy="236" r="60" fill="none" stroke="#8FB8E0" stroke-width="1.6" opacity="0.7"/>
+          <polygon points="361,227 400,203 439,227" fill="#0B1826"/>
+          <rect x="366" y="225" width="68" height="48" fill="#2C5279"/>
+          <circle cx="400" cy="219" r="5" fill="#F7F4EC"/>
+          <polygon points="367,235 385,235 383.5,243 365.5,243" fill="#F7F4EC"/>
+          <polygon points="383.5,235 401.5,235 400,243 382,243" fill="#8FB8E0"/>
+          <polygon points="400,235 418,235 416.5,243 398.5,243" fill="#F7F4EC"/>
+          <polygon points="416.5,235 434.5,235 433,243 415,243" fill="#8FB8E0"/>
+          <rect x="372" y="247" width="34" height="20" fill="#F7F4EC"/>
+          <rect x="412" y="247" width="16" height="26" fill="#E4DCC6"/>
+          <path d="M382.4 267 Q382.4 258 389 258 Q395.6 258 395.6 267 Z" fill="#0D1D2C"/>
+          <circle cx="389" cy="254.4" r="3.9" fill="#0D1D2C"/>
+          <circle cx="214" cy="112" r="37" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="214" cy="112" r="32" fill="#F7F4EC"/>
+          <path d="M193 128 Q193 113 204 113 Q215 113 215 128 Z" fill="#0D1D2C"/>
+          <circle cx="204" cy="107" r="6.5" fill="#0D1D2C"/>
+          <path d="M214 128 Q214 113 225 113 Q236 113 236 128 Z" fill="#27496C"/>
+          <circle cx="225" cy="107" r="6.5" fill="#27496C"/>
+          <circle cx="400" cy="62" r="37" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="400" cy="62" r="32" fill="#F7F4EC"/>
+          <polygon points="404.2,43.1 388.45,65.15 398.95,65.15 394.75,80.9 411.55,57.8 401.05,57.8" fill="#0D1D2C"/>
+          <circle cx="586" cy="112" r="37" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="586" cy="112" r="32" fill="#F7F4EC"/>
+          <rect x="570" y="98" width="32" height="21" fill="#0D1D2C" rx="2.5"/>
+          <rect x="573.5" y="101.5" width="25" height="14" fill="#F7F4EC" rx="1"/>
+          <rect x="565" y="121" width="42" height="4.5" fill="#0D1D2C" rx="2"/>
+          <rect x="578" y="106" width="10" height="2.2" fill="#27496C" rx="1"/>
+          <rect x="578" y="110.5" width="15" height="2.2" fill="#27496C" rx="1"/>
+          <circle cx="214" cy="360" r="37" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="214" cy="360" r="32" fill="#F7F4EC"/>
+          <rect x="198" y="343" width="20" height="34" fill="#0D1D2C" rx="1.5"/>
+          <rect x="218" y="357" width="13" height="20" fill="#27496C" rx="1.5"/>
+          <rect x="202" y="348" width="4.5" height="4.5" fill="#F7F4EC" rx="0.8"/>
+          <rect x="202" y="356" width="4.5" height="4.5" fill="#F7F4EC" rx="0.8"/>
+          <rect x="210" y="348" width="4.5" height="4.5" fill="#F7F4EC" rx="0.8"/>
+          <rect x="210" y="356" width="4.5" height="4.5" fill="#F7F4EC" rx="0.8"/>
+          <rect x="205" y="367" width="6" height="10" fill="#F7F4EC" rx="0.8"/>
+          <rect x="222" y="363" width="4.5" height="4.5" fill="#F7F4EC" rx="0.8"/>
+          <circle cx="400" cy="410" r="37" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="400" cy="410" r="32" fill="#F7F4EC"/>
+          <rect x="380" y="422" width="20" height="5" fill="#0D1D2C" rx="2.5"/>
+          <rect x="380" y="416" width="20" height="5" fill="#27496C" rx="2.5"/>
+          <rect x="380" y="410" width="20" height="5" fill="#0D1D2C" rx="2.5"/>
+          <rect x="380" y="404" width="20" height="5" fill="#27496C" rx="2.5"/>
+          <rect x="400" y="422" width="20" height="5" fill="#0D1D2C" rx="2.5"/>
+          <rect x="400" y="416" width="20" height="5" fill="#27496C" rx="2.5"/>
+          <circle cx="770" cy="236" r="32" fill="#3A4F66"/>
+          <rect x="749.1" y="225" width="26.4" height="18.7" fill="#1B2D42" rx="2"/>
+          <path d="M775.5 230.5 L783.2 230.5 Q786.5 231.05 788.15 234.9 L790.9 239.3 L790.9 243.7 L775.5 243.7 Z" fill="#1B2D42"/>
+          <circle cx="757.9" cy="244.8" r="4.62" fill="#1B2D42"/>
+          <circle cx="782.1" cy="244.8" r="4.62" fill="#1B2D42"/>
+          <circle cx="770" cy="392" r="37" fill="#2E6FB2" opacity="0.25"/>
+          <circle cx="770" cy="392" r="32" fill="#2E6FB2"/>
+          <rect x="749.1" y="381" width="26.4" height="18.7" fill="#FFFDF8" rx="2"/>
+          <path d="M775.5 386.5 L783.2 386.5 Q786.5 387.05 788.15 390.9 L790.9 395.3 L790.9 399.7 L775.5 399.7 Z" fill="#FFFDF8"/>
+          <circle cx="757.9" cy="400.8" r="4.62" fill="#FFFDF8"/>
+          <circle cx="782.1" cy="400.8" r="4.62" fill="#FFFDF8"/>
+          <circle cx="618" cy="236" r="19" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.4"/>
+          <line x1="606.22" y1="247.78" x2="629.78" y2="224.22" stroke="#6B7480" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="797" cy="365" r="14" fill="#2E6FB2" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M790.7 365.7 L795.6 370.6 L804 360.1" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="m" x="32" y="36" font-size="11" font-weight="500" letter-spacing="1.32" fill="#8FB8E0">THE MAP</text>
+          <text x="32" y="60" font-size="17" font-weight="700" fill="#F7F4EC">What your business depends on</text>
+          <text x="170" y="117" font-size="15" font-weight="600" fill="#F7F4EC" text-anchor="end">People</text>
+          <text x="446" y="67" font-size="15" font-weight="600" fill="#F7F4EC">Power</text>
+          <text x="632" y="117" font-size="15" font-weight="600" fill="#F7F4EC">IT and data</text>
+          <text x="170" y="365" font-size="15" font-weight="600" fill="#F7F4EC" text-anchor="end">Infrastructure</text>
+          <text x="446" y="415" font-size="15" font-weight="600" fill="#F7F4EC">Money</text>
+          <text x="816" y="241" font-size="15" font-weight="600" fill="#F7F4EC">Suppliers</text>
+          <text class="m" x="816" y="381" font-size="11" font-weight="500" letter-spacing="1.32" fill="#8FB8E0">THE PLAN</text>
+          <text x="816" y="403" font-size="17" font-weight="700" fill="#F7F4EC">What you do instead</text>
+        </svg>
+        <svg class="illo-map illo-map-tall" viewBox="0 0 400 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A business in the middle, linked to what it depends on: people, power, IT and data, money, infrastructure and suppliers. The link to the suppliers is marked as stopped. A bright line starts after the stop sign and leads to another supplier with a tick, labelled the plan: what you do instead.">
+          <rect x="0" y="0" width="400" height="606" fill="#14293D"/>
+          <circle cx="200" cy="262" r="72" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.42"/>
+          <circle cx="200" cy="262" r="132" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.3"/>
+          <circle cx="200" cy="262" r="192" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.2"/>
+          <circle cx="200" cy="262" r="252" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.13"/>
+          <line x1="200" y1="262" x2="200" y2="128" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="200" y1="262" x2="78" y2="196" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="200" y1="262" x2="322" y2="196" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="200" y1="262" x2="78" y2="340" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="200" y1="262" x2="322" y2="340" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="200" y1="262" x2="200" y2="374" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="186" y1="410" x2="118" y2="470" stroke="#8FB8E0" stroke-width="2.2" stroke-linecap="round" opacity="0.4" stroke-dasharray="2 8"/>
+          <path d="M206 413 C210 466 222 492 242 492" fill="none" stroke="#F7F4EC" stroke-width="14" stroke-linecap="round" opacity="0.14"/>
+          <path d="M206 413 C210 466 222 492 242 492" fill="none" stroke="#F7F4EC" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="240,483 256,492 240,501" fill="#F7F4EC"/>
+          <circle cx="200" cy="262" r="56" fill="#1B3654"/>
+          <circle cx="200" cy="262" r="56" fill="none" stroke="#8FB8E0" stroke-width="1.6" opacity="0.7"/>
+          <polygon points="161,253 200,229 239,253" fill="#0B1826"/>
+          <rect x="166" y="251" width="68" height="48" fill="#2C5279"/>
+          <circle cx="200" cy="245" r="5" fill="#F7F4EC"/>
+          <polygon points="167,261 185,261 183.5,269 165.5,269" fill="#F7F4EC"/>
+          <polygon points="183.5,261 201.5,261 200,269 182,269" fill="#8FB8E0"/>
+          <polygon points="200,261 218,261 216.5,269 198.5,269" fill="#F7F4EC"/>
+          <polygon points="216.5,261 234.5,261 233,269 215,269" fill="#8FB8E0"/>
+          <rect x="172" y="273" width="34" height="20" fill="#F7F4EC"/>
+          <rect x="212" y="273" width="16" height="26" fill="#E4DCC6"/>
+          <path d="M182.4 293 Q182.4 284 189 284 Q195.6 284 195.6 293 Z" fill="#0D1D2C"/>
+          <circle cx="189" cy="280.4" r="3.9" fill="#0D1D2C"/>
+          <circle cx="200" cy="128" r="33" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="200" cy="128" r="28" fill="#F7F4EC"/>
+          <polygon points="203.696,111.368 189.836,130.772 199.076,130.772 195.38,144.632 210.164,124.304 200.924,124.304" fill="#0D1D2C"/>
+          <circle cx="78" cy="196" r="33" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="78" cy="196" r="28" fill="#F7F4EC"/>
+          <path d="M59.52 210.08 Q59.52 196.88 69.2 196.88 Q78.88 196.88 78.88 210.08 Z" fill="#0D1D2C"/>
+          <circle cx="69.2" cy="191.6" r="5.72" fill="#0D1D2C"/>
+          <path d="M78 210.08 Q78 196.88 87.68 196.88 Q97.36 196.88 97.36 210.08 Z" fill="#27496C"/>
+          <circle cx="87.68" cy="191.6" r="5.72" fill="#27496C"/>
+          <circle cx="322" cy="196" r="33" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="322" cy="196" r="28" fill="#F7F4EC"/>
+          <rect x="307.92" y="183.68" width="28.16" height="18.48" fill="#0D1D2C" rx="2.5"/>
+          <rect x="311" y="186.76" width="22" height="12.32" fill="#F7F4EC" rx="1"/>
+          <rect x="303.52" y="203.92" width="36.96" height="3.96" fill="#0D1D2C" rx="2"/>
+          <rect x="314.96" y="190.72" width="8.8" height="1.936" fill="#27496C" rx="1"/>
+          <rect x="314.96" y="194.68" width="13.2" height="1.936" fill="#27496C" rx="1"/>
+          <circle cx="78" cy="340" r="33" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="78" cy="340" r="28" fill="#F7F4EC"/>
+          <rect x="63.92" y="325.04" width="17.6" height="29.92" fill="#0D1D2C" rx="1.5"/>
+          <rect x="81.52" y="337.36" width="11.44" height="17.6" fill="#27496C" rx="1.5"/>
+          <rect x="67.44" y="329.44" width="3.96" height="3.96" fill="#F7F4EC" rx="0.8"/>
+          <rect x="67.44" y="336.48" width="3.96" height="3.96" fill="#F7F4EC" rx="0.8"/>
+          <rect x="74.48" y="329.44" width="3.96" height="3.96" fill="#F7F4EC" rx="0.8"/>
+          <rect x="74.48" y="336.48" width="3.96" height="3.96" fill="#F7F4EC" rx="0.8"/>
+          <rect x="70.08" y="346.16" width="5.28" height="8.8" fill="#F7F4EC" rx="0.8"/>
+          <rect x="85.04" y="342.64" width="3.96" height="3.96" fill="#F7F4EC" rx="0.8"/>
+          <circle cx="322" cy="340" r="33" fill="#F7F4EC" opacity="0.12"/>
+          <circle cx="322" cy="340" r="28" fill="#F7F4EC"/>
+          <rect x="304.4" y="350.56" width="17.6" height="4.4" fill="#0D1D2C" rx="2.5"/>
+          <rect x="304.4" y="345.28" width="17.6" height="4.4" fill="#27496C" rx="2.5"/>
+          <rect x="304.4" y="340" width="17.6" height="4.4" fill="#0D1D2C" rx="2.5"/>
+          <rect x="304.4" y="334.72" width="17.6" height="4.4" fill="#27496C" rx="2.5"/>
+          <rect x="322" y="350.56" width="17.6" height="4.4" fill="#0D1D2C" rx="2.5"/>
+          <rect x="322" y="345.28" width="17.6" height="4.4" fill="#27496C" rx="2.5"/>
+          <circle cx="96" cy="492" r="28" fill="#3A4F66"/>
+          <rect x="77.38" y="482.2" width="23.52" height="16.66" fill="#1B2D42" rx="2"/>
+          <path d="M100.9 487.1 L107.76 487.1 Q110.7 487.59 112.17 491.02 L114.62 494.94 L114.62 498.86 L100.9 498.86 Z" fill="#1B2D42"/>
+          <circle cx="85.22" cy="499.84" r="4.116" fill="#1B2D42"/>
+          <circle cx="106.78" cy="499.84" r="4.116" fill="#1B2D42"/>
+          <circle cx="292" cy="492" r="35" fill="#2E6FB2" opacity="0.25"/>
+          <circle cx="292" cy="492" r="30" fill="#2E6FB2"/>
+          <rect x="272.24" y="481.6" width="24.96" height="17.68" fill="#FFFDF8" rx="2"/>
+          <path d="M297.2 486.8 L304.48 486.8 Q307.6 487.32 309.16 490.96 L311.76 495.12 L311.76 499.28 L297.2 499.28 Z" fill="#FFFDF8"/>
+          <circle cx="280.56" cy="500.32" r="4.368" fill="#FFFDF8"/>
+          <circle cx="303.44" cy="500.32" r="4.368" fill="#FFFDF8"/>
+          <circle cx="200" cy="396" r="18" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.4"/>
+          <line x1="188.84" y1="407.16" x2="211.16" y2="384.84" stroke="#6B7480" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="317" cy="467" r="13" fill="#2E6FB2" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M311.15 467.65 L315.7 472.2 L323.5 462.45" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="m" x="24" y="36" font-size="11.5" font-weight="500" letter-spacing="1.38" fill="#8FB8E0">THE MAP</text>
+          <text x="24" y="62" font-size="19" font-weight="700" fill="#F7F4EC">What your business depends on</text>
+          <text x="240" y="133" font-size="16" font-weight="600" fill="#F7F4EC">Power</text>
+          <text x="78" y="249" font-size="16" font-weight="600" fill="#F7F4EC" text-anchor="middle">People</text>
+          <text x="322" y="249" font-size="16" font-weight="600" fill="#F7F4EC" text-anchor="middle">IT and data</text>
+          <text x="78" y="393" font-size="16" font-weight="600" fill="#F7F4EC" text-anchor="middle">Infrastructure</text>
+          <text x="322" y="393" font-size="16" font-weight="600" fill="#F7F4EC" text-anchor="middle">Money</text>
+          <text x="96" y="545" font-size="16" font-weight="600" fill="#F7F4EC" text-anchor="middle">Suppliers</text>
+          <text class="m" x="292" y="545" font-size="11.5" font-weight="500" letter-spacing="1.38" fill="#8FB8E0" text-anchor="middle">THE PLAN</text>
+          <text x="292" y="568" font-size="17" font-weight="700" fill="#F7F4EC" text-anchor="middle">What you do instead</text>
+        </svg>
+      </div>
+      <div class="result-grid">
+        <div class="result-side">
+          <div class="deliverable">
+            <h3>The map</h3>
+            <p>It shows what has to keep running, how long it can stop and what it depends on. It marks anything you couldn't replace quickly. Often that's a person who's the only one who knows how something works, or a machine or supplier you can't switch at short notice. It lists the gaps we found, who takes care of each one and by when, and what we recommend.</p>
+          </div>
+          <div class="deliverable">
+            <h3>The plan</h3>
+            <p>A few pages with what you decided. For each thing that could stop your business: the smallest version that would still do, what you do instead, who tells whom and how you catch up afterwards. The first page is the first-hour sheet: who decides it's serious and who calls whom.</p>
+          </div>
+        </div>
+
+        <!-- Map outline: shows how a map is laid out, without example content -->
+        <div class="result-main sample" role="img" aria-label="Illustration of how a map is laid out, with the first page of the plan on top">
+          <div class="mapdoc" aria-hidden="true">
+            <div class="mapdoc-head">
+              <div>
+                <span class="sample-mono mapdoc-kicker">The map</span>
+                <span class="bar bar-title"></span>
+              </div>
+              <div class="mapdoc-meta"><span>Made on</span><span class="bar" style="width:70px"></span></div>
+            </div>
+            <div class="grid4 grid-head">
+              <span>What has to keep running</span><span>How long it can stop</span><span>What it depends on</span><span>Can't replace quickly</span>
+            </div>
+            <div class="grid4 grid-body">
+              <div><span class="bar bar-dark" style="width:80%"></span></div>
+              <div><span class="bar" style="width:55%"></span></div>
+              <div><span class="bar" style="width:85%"></span></div>
+              <div class="tag-cell"><span class="bar bar-tag" style="width:90%"></span></div>
+              <div><span class="bar bar-dark" style="width:65%"></span></div>
+              <div><span class="bar" style="width:45%"></span></div>
+              <div><span class="bar" style="width:70%"></span></div>
+              <div><span class="bar" style="width:30%"></span></div>
+              <div><span class="bar bar-dark" style="width:72%"></span></div>
+              <div><span class="bar" style="width:60%"></span></div>
+              <div><span class="bar" style="width:55%"></span></div>
+              <div class="tag-cell"><span class="bar bar-tag" style="width:75%"></span></div>
+            </div>
+            <div class="grid3 grid-head">
+              <span>Gaps we found</span><span>Who</span><span>By when</span>
+            </div>
+            <div class="grid3 grid-body">
+              <div><span class="bar" style="width:85%"></span></div>
+              <div><span class="bar" style="width:70%"></span></div>
+              <div><span class="bar" style="width:60%"></span></div>
+              <div><span class="bar" style="width:65%"></span></div>
+              <div><span class="bar" style="width:50%"></span></div>
+              <div><span class="bar" style="width:60%"></span></div>
+            </div>
+            <div class="mapdoc-rec">
+              <span class="sample-mono">Our recommendations</span>
+              <span class="bar bar-rec" style="width:90%"></span>
+              <span class="bar bar-rec" style="width:70%"></span>
+            </div>
+            <div class="mapdoc-foot"><span>What we didn't look at</span><span class="bar"></span></div>
+          </div>
+          <div class="sheet" aria-hidden="true">
+            <div class="sheet-head">
+              <span class="sample-mono">Plan · first hour</span>
+              <span class="stamp">UNTESTED</span>
+            </div>
+            <div class="sheet-row"><span>1</span><span class="bar" style="width:80%"></span></div>
+            <div class="sheet-row"><span>2</span><span class="bar" style="width:65%"></span></div>
+            <div class="sheet-row"><span>3</span><span class="bar" style="width:75%"></span></div>
+            <div class="sheet-row"><span>4</span><span class="bar" style="width:55%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="limits-row">
+        <div class="limits">
+          <h3>What we can't do</h3>
+          <p>We can't make your business safe, and we won't find every risk. We don't assess how likely each risk is. That's why the map says what we didn't look at and when it was made. The plan says "untested" until you've tried it. We don't give legal advice or technical assessments. If you need a specialist, we'll tell you.</p>
+        </div>
+        <div class="promise">
+          <p>You pay a fixed price that we agree on beforehand. We don't look for problems so we can sell you the solution. What you do with the map and the plan is up to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-cream" id="about">
+    <div class="wrap split about-grid">
+      <div class="split-side">
+        <!-- Photo: when ready, replace the label and heading block below with
+             <img class="about-photo" src="caroline.jpg" alt="Caroline">
+             and move the label and heading into the right column above the bio. -->
+        <p class="section-label">Who's behind it</p>
+        <h2>Who you'll be talking to</h2>
+      </div>
+      <div class="split-main">
+        <p class="lede">Caroline is a Swiss lawyer. She has a DAS in Applied Statistics from ETH Zürich and a Certificate in Risk and Crisis Management from the London School of Economics. She worked for several years for the government in security policy and crisis management and was part of the project team that organised, conducted and evaluated a national crisis exercise. She speaks German, French and English.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-navy contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="section-label">Contact</p>
+        <h2>Get in touch</h2>
+        <p class="lede">The first conversation takes 30 to 45 minutes and is free.</p>
+      </div>
+      <div class="contact-actions">
+        <div class="hero-cta">
+          <!-- Booking: Proton Calendar booking page -->
+          <a class="btn btn-light" href="https://calendar.proton.me/bookings#xH71gNPdXN2kOz_np74DmZO-lDeOeXQb2gTY-iMKPg4=" target="_blank" rel="noopener">Book a first conversation</a>
+          <a class="btn btn-outline-light" href="mailto:rentapessimist@proton.me">Email us</a>
+        </div>
+        <p class="contact-meta">rentapessimist@proton.me · Based in Switzerland · Working in DE / FR / EN</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Rent a Pessimist</span>
+    <span>For Swiss SMEs</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=document.querySelectorAll('.q-item,.step,.limits,.promise,.mapdoc,.sheet,.illo,.map-panel');
+  var groupIndex={};
+  els.forEach(function(el){
+    var key=el.parentElement.className||'root';
+    groupIndex[key]=(groupIndex[key]||0)+1;
+    el.classList.add('will-reveal');
+    el.style.transitionDelay=Math.min((groupIndex[key]-1)*70,350)+'ms';
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
