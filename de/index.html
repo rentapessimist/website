@@ -12,11 +12,24 @@
 <meta property="og:site_name" content="Rent a Pessimist">
 <meta property="og:title" content="Rent a Pessimist · Business Continuity für Schweizer KMU">
 <meta property="og:description" content="Wir gehen mit Ihnen durch Ihren Betrieb und finden heraus, was ihn zum Stillstand bringen könnte. Für Schweizer KMU.">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://rentapessimist.ch/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Betrieb, verbunden mit dem, wovon er abhängt. Eine Verbindung ist ausgefallen, eine Linie führt zu dem, was Sie stattdessen tun.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* ---------- fonts (served from this site, licences in the fonts folder) ---------- */
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/plex-sans-400.woff2') format('woff2'),url('../fonts/plex-sans-400.woff') format('woff');}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/plex-sans-600.woff2') format('woff2'),url('../fonts/plex-sans-600.woff') format('woff');}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/plex-sans-700.woff2') format('woff2'),url('../fonts/plex-sans-700.woff') format('woff');}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/plex-mono-400.woff2') format('woff2'),url('../fonts/plex-mono-400.woff') format('woff');}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/plex-mono-500.woff2') format('woff2'),url('../fonts/plex-mono-500.woff') format('woff');}
+  @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/caslon-400.woff2') format('woff2'),url('../fonts/caslon-400.woff') format('woff');}
+  @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/caslon-700.woff2') format('woff2'),url('../fonts/caslon-700.woff') format('woff');}
+  @font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/caslon-400-italic.woff2') format('woff2'),url('../fonts/caslon-400-italic.woff') format('woff');}
+
   :root{
     --navy:#14293D;
     --navy-deep:#0D1D2C;
@@ -169,6 +182,7 @@
   .dict-n{font-size:17px;font-weight:700;}
   .dict-senses p{font-size:17.5px;line-height:1.55;}
   .dict-tag{font-variant:small-caps;letter-spacing:0.04em;color:var(--blue);}
+  #name .lede{color:#DCE6F0;}
 
   /* ---------- illustrations ---------- */
   .illo{display:block;width:100%;height:auto;}
@@ -177,37 +191,37 @@
   .illo-till{max-width:340px;margin-top:44px;}
 
   /* ---------- questions (navy) ---------- */
-  .q-list{border-top:1px solid var(--navy-line);}
+  .q-list{border-top:1px solid var(--cream-line);}
   .q-item{
-    padding:22px 0;border-bottom:1px solid var(--navy-line);
+    padding:22px 0;border-bottom:1px solid var(--cream-line);
     display:grid;grid-template-columns:44px 1fr;gap:0 16px;align-items:baseline;
   }
-  .q-n{font-family:var(--mono);font-size:12.5px;color:var(--blue-soft);}
-  .q-main{font-size:19px;font-weight:600;color:#fff;letter-spacing:-0.01em;}
-  .q-kicker{margin-top:16px;font-size:16.5px;color:var(--muted-on-navy);}
+  .q-n{font-family:var(--mono);font-size:12.5px;color:var(--blue);}
+  .q-main{font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;}
+  .q-kicker{margin-top:16px;font-size:16.5px;color:var(--muted-on-cream);}
   .q-list + .q-kicker{margin-top:28px;}
-  .q-kicker strong{color:#fff;font-weight:600;}
+  .q-kicker strong{color:var(--ink);font-weight:600;}
 
   /* ---------- steps ---------- */
-  .method{border-top:1px solid var(--cream-line);}
+  .method{border-top:1px solid var(--navy-line);}
   .step{
     display:grid;grid-template-columns:56px 1fr;gap:20px;
-    padding:26px 0;border-bottom:1px solid var(--cream-line);
+    padding:26px 0;border-bottom:1px solid var(--navy-line);
   }
-  .step-code{font-family:var(--mono);font-size:13px;color:var(--blue);padding-top:3px;letter-spacing:0.08em;}
-  .step h3{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;}
-  .step p{font-size:16px;color:var(--muted-on-cream);}
-  .after-steps{margin-top:26px;font-size:16.5px;color:var(--muted-on-cream);}
+  .step-code{font-family:var(--mono);font-size:13px;color:var(--blue-soft);padding-top:3px;letter-spacing:0.08em;}
+  .step h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:6px;}
+  .step p{font-size:16px;color:var(--muted-on-navy);}
+  .after-steps{margin-top:26px;font-size:16.5px;color:var(--muted-on-navy);}
   .how-side{display:flex;flex-direction:column;gap:40px;}
   .audience{
-    background:#FFFFFF;border:1px solid var(--cream-line);border-radius:12px;
+    background:var(--navy-deep);border:1px solid var(--navy-line);border-radius:12px;
     padding:24px 26px;
   }
   .audience-label{
     font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.14em;
-    text-transform:uppercase;color:var(--blue);margin-bottom:10px;
+    text-transform:uppercase;color:var(--blue-soft);margin-bottom:10px;
   }
-  .audience-text{color:var(--muted-on-white);font-size:15.5px;line-height:1.65;}
+  .audience-text{color:#DCE6F0;font-size:15.5px;line-height:1.65;}
 
   /* ---------- what you get (navy) ---------- */
   .result-grid{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start;}
@@ -220,15 +234,15 @@
   .map-panel text{font-family:var(--sans);}
   .map-panel text.m{font-family:var(--mono);}
   .deliverable + .deliverable{margin-top:24px;}
-  .deliverable h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:6px;}
-  .deliverable p{font-size:16px;color:var(--muted-on-navy);}
+  .deliverable h3{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .deliverable p{font-size:16px;color:var(--muted-on-cream);}
 
   /* map outline (illustration only, no example content) */
   .sample{display:flex;flex-direction:column;}
   .sample-mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;}
   .mapdoc{
     background:#fff;color:var(--ink);border-radius:10px;
-    padding:28px 30px 52px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+    padding:28px 30px 52px;border:1px solid var(--cream-line);box-shadow:0 18px 44px rgba(10,27,46,.10);
   }
   .mapdoc-head{
     display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
@@ -261,8 +275,8 @@
   .mapdoc-foot .bar{flex:0 1 180px;}
   .sheet{
     align-self:flex-end;width:52%;min-width:250px;margin:-26px 18px 0 0;position:relative;
-    background:var(--cream);color:var(--ink);border-radius:10px;padding:22px 24px 26px;
-    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    background:#FFFDF8;color:var(--ink);border:1px solid var(--cream-line);border-radius:10px;padding:22px 24px 26px;
+    box-shadow:0 14px 36px rgba(10,27,46,.16);
   }
   .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;}
   .sheet-head .sample-mono:first-child{color:var(--blue);letter-spacing:0.14em;}
@@ -276,10 +290,11 @@
 
   /* limits + promise */
   .limits-row{margin-top:72px;display:flex;flex-wrap:wrap;gap:24px;}
-  .limits,.promise{flex:1 1 360px;min-width:0;padding:28px 30px;border-radius:12px;border:1px solid var(--navy-line);}
-  .limits h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;}
-  .limits p{font-size:16px;color:var(--muted-on-navy);}
-  .promise{background:var(--navy-deep);}
+  .limits,.promise{flex:1 1 360px;min-width:0;padding:28px 30px;border-radius:12px;border:1px solid var(--cream-line);}
+  .limits{background:#FFFFFF;}
+  .limits h3{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px;}
+  .limits p{font-size:16px;color:var(--muted-on-white);}
+  .promise{background:var(--navy);border-color:var(--navy);}
   .promise p{font-size:16.5px;color:#DCE6F0;}
 
   /* ---------- about (cream) ---------- */
@@ -417,104 +432,7 @@
     </div>
   </div>
 
-  <section class="on-cream" id="name">
-    <div class="wrap">
-      <p class="section-label">Warum der Name</p>
-    </div>
-    <div class="wrap name-grid">
-      <div class="dict">
-        <p class="dict-word">Pes·si·mis·tin</p>
-        <p class="dict-meta"><span>/pɛsiˈmɪstɪn/</span><span class="dict-pos">Substantiv, feminin</span></p>
-        <ol class="dict-senses">
-          <li><span class="dict-n">1</span><p>Jemand, der erwartet, dass etwas schiefgeht.</p></li>
-          <li><span class="dict-n">2</span><p><span class="dict-tag">unsere Definition</span> Jemand, der vorausdenkt, was schiefgehen könnte, und deshalb besser vorbereitet ist.</p></li>
-        </ol>
-      </div>
-      <div>
-        <p class="lede">Caroline wird schon ihr ganzes Leben lang Pessimistin genannt, weil sie überall Risiken sieht. Und sie sieht tatsächlich viele. Aber sie denkt auch voraus, und wenn dann etwas passiert, ist sie besser vorbereitet. Business Continuity Management ist dasselbe für einen Betrieb: vorausdenken, was schiefgehen könnte, und sich darauf vorbereiten, damit der Betrieb weiterläuft.</p>
-        <p class="lede">Grosse Firmen haben dafür ganze Abteilungen. Viele kleine haben niemanden. Einen Pessimisten zu mieten ist die zweitbeste Lösung: ein Blick von aussen, der Ihnen hilft zu sehen, was schiefgehen könnte, bevor es passiert, und zu überlegen, was Sie dagegen tun können.</p>
-      </div>
-    </div>
-    <!-- Illustration: the cloud. The wide version shows on larger screens, the compact one on phones. -->
-    <div class="wrap">
-      <svg class="illo illo-cloud illo-cloud-wide" viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein sonniger Tag. Eine Person steht unter einem aufgespannten Regenschirm, eine andere geht ohne Schirm vorbei. Weit rechts am Himmel hängt eine einzelne kleine Wolke.">
-        <g fill="none" stroke="#14293D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="40" y1="250" x2="1000" y2="250"/>
-          <circle cx="520" cy="64" r="22"/>
-          <line x1="552" y1="64" x2="562" y2="64"/>
-          <line x1="478" y1="64" x2="488" y2="64"/>
-          <line x1="520" y1="22" x2="520" y2="32"/>
-          <line x1="520" y1="96" x2="520" y2="106"/>
-          <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
-          <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
-          <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
-          <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
-          <path d="M176 112 Q224 52 272 112"/>
-          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
-          <line x1="224" y1="74" x2="224" y2="82"/>
-          <line x1="224" y1="112" x2="224" y2="186"/>
-          <circle cx="200" cy="150" r="11" fill="#F7F4EC"/>
-          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#F7F4EC"/>
-          <line x1="192" y1="222" x2="192" y2="250"/>
-          <line x1="208" y1="222" x2="208" y2="250"/>
-          <line x1="211" y1="174" x2="224" y2="186"/>
-          <circle cx="420" cy="160" r="11"/>
-          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
-          <line x1="414" y1="220" x2="411" y2="250"/>
-          <line x1="426" y1="220" x2="431" y2="250"/>
-          <line x1="411" y1="184" x2="403" y2="206"/>
-          <line x1="429" y1="184" x2="438" y2="205"/>
-        </g>
-        <g fill="none" stroke="#2E6FB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="236" y1="144" x2="880" y2="92" stroke-width="1.5" stroke-dasharray="2 9" opacity="0.45"/>
-          <circle cx="931" cy="86" r="42" stroke-width="1.5" opacity="0.5"/>
-          <circle cx="931" cy="86" r="64" stroke-width="1.5" opacity="0.25"/>
-          <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#E8F0F9"/>
-        </g>
-      </svg>
-      <svg class="illo illo-cloud illo-cloud-compact" viewBox="150 0 570 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein sonniger Tag. Eine Person steht unter einem aufgespannten Regenschirm, eine andere geht ohne Schirm vorbei. Weit rechts am Himmel hängt eine einzelne kleine Wolke.">
-        <g fill="none" stroke="#14293D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="160" y1="250" x2="710" y2="250"/>
-          <g transform="translate(-90 0)">
-            <circle cx="520" cy="64" r="22"/>
-            <line x1="552" y1="64" x2="562" y2="64"/>
-            <line x1="478" y1="64" x2="488" y2="64"/>
-            <line x1="520" y1="22" x2="520" y2="32"/>
-            <line x1="520" y1="96" x2="520" y2="106"/>
-            <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
-            <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
-            <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
-            <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
-          </g>
-          <path d="M176 112 Q224 52 272 112"/>
-          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
-          <line x1="224" y1="74" x2="224" y2="82"/>
-          <line x1="224" y1="112" x2="224" y2="186"/>
-          <circle cx="200" cy="150" r="11" fill="#F7F4EC"/>
-          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#F7F4EC"/>
-          <line x1="192" y1="222" x2="192" y2="250"/>
-          <line x1="208" y1="222" x2="208" y2="250"/>
-          <line x1="211" y1="174" x2="224" y2="186"/>
-          <circle cx="420" cy="160" r="11"/>
-          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
-          <line x1="414" y1="220" x2="411" y2="250"/>
-          <line x1="426" y1="220" x2="431" y2="250"/>
-          <line x1="411" y1="184" x2="403" y2="206"/>
-          <line x1="429" y1="184" x2="438" y2="205"/>
-        </g>
-        <g fill="none" stroke="#2E6FB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="236" y1="144" x2="582" y2="92" stroke-width="2" stroke-dasharray="2 9" opacity="0.45"/>
-          <g transform="translate(-300 0)">
-            <circle cx="931" cy="86" r="42" stroke-width="2" opacity="0.5"/>
-            <circle cx="931" cy="86" r="64" stroke-width="2" opacity="0.25"/>
-            <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#E8F0F9"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </section>
-
-  <section class="on-navy" id="questions">
+  <section class="on-cream" id="questions">
     <div class="wrap split">
       <div class="split-side">
         <p class="section-label">Unsere Fragen</p>
@@ -522,12 +440,12 @@
         <p class="side-text">Wir schauen uns an, wie Ihr Betrieb tatsächlich läuft, und fragen nach. Zum Beispiel:</p>
         <!-- Illustration: Saturday at the till -->
         <svg class="illo illo-till" viewBox="0 50 340 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eine Ladentheke mit einem Kartenterminal, dessen Bildschirm dunkel ist. Davor wartet eine Schlange von Kunden, alle mit der Karte in der Hand.">
-          <g fill="none" stroke="#8FB8E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none" stroke="#14293D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="0" y1="190" x2="340" y2="190"/>
             <circle cx="42" cy="94" r="9"/>
             <path d="M33 108 Q42 103 51 108 L52 130 L32 130 Z"/>
             <line x1="50" y1="114" x2="64" y2="112"/>
-            <rect x="20" y="130" width="98" height="60" fill="#0D1D2C"/>
+            <rect x="20" y="130" width="98" height="60" fill="#E3DDCE"/>
             <line x1="14" y1="130" x2="124" y2="130" stroke-width="2.5"/>
             <g transform="translate(166,190)">
               <circle cx="0" cy="-80" r="9"/>
@@ -569,12 +487,12 @@
               <rect x="-28" y="-53" width="11" height="8" rx="1.5"/>
             </g>
           </g>
-          <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none" stroke="#2E6FB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="79" cy="114" r="30" stroke-width="1.5" opacity="0.45"/>
             <circle cx="79" cy="114" r="46" stroke-width="1.5" opacity="0.2"/>
-            <rect x="66" y="98" width="26" height="32" rx="4" fill="#14293D"/>
-            <rect x="70" y="103" width="18" height="10" rx="1.5" fill="#0D1D2C"/>
-            <g fill="#FFFFFF" stroke="none">
+            <rect x="66" y="98" width="26" height="32" rx="4" fill="#FFFDF8"/>
+            <rect x="70" y="103" width="18" height="10" rx="1.5" fill="#14293D" stroke="#14293D"/>
+            <g fill="#2E6FB2" stroke="none">
               <circle cx="73" cy="119" r="1.3"/>
               <circle cx="79" cy="119" r="1.3"/>
               <circle cx="85" cy="119" r="1.3"/>
@@ -589,11 +507,11 @@
         <div class="q-list">
           <div class="q-item">
             <span class="q-n">01</span>
-            <p class="q-main">Der Strom ist bis morgen Abend weg. Was funktioniert noch?</p>
+            <p class="q-main">An einem vollen Samstag fällt das Kartenterminal aus. Was passiert an der Kasse?</p>
           </div>
           <div class="q-item">
             <span class="q-n">02</span>
-            <p class="q-main">An einem vollen Samstag fällt das Kartenterminal aus. Was passiert an der Kasse?</p>
+            <p class="q-main">Der Strom ist bis morgen Abend weg. Was funktioniert noch?</p>
           </div>
           <div class="q-item">
             <span class="q-n">03</span>
@@ -608,13 +526,13 @@
             <p class="q-main">Welches Risiko kennen in Ihrem Betrieb alle, aber niemand spricht es an?</p>
           </div>
         </div>
-        <p class="q-kicker"><strong>Die erste Antwort ist selten die ganze Geschichte.</strong> Da kommen unsere Nachfragen ins Spiel.</p>
-        <p class="q-kicker">Probleme fangen oft klein an. Zwei kleine Pannen am selben Tag können reichen, um einen Betrieb lahmzulegen. Auch nach solchen Kombinationen suchen wir.</p>
+        <p class="q-kicker"><strong>Bei der ersten Antwort fehlt meistens noch etwas.</strong> Deshalb fragen wir nach.</p>
+        <p class="q-kicker">Zwei kleine Pannen am selben Tag können reichen, um einen Betrieb lahmzulegen. Auch nach solchen Kombinationen suchen wir.</p>
       </div>
     </div>
   </section>
 
-  <section class="on-cream" id="how">
+  <section class="on-navy" id="how">
     <div class="wrap split">
       <div class="split-side how-side">
         <div>
@@ -623,7 +541,7 @@
         </div>
         <div class="audience">
           <p class="audience-label">Für wen es gedacht ist</p>
-          <p class="audience-text">Schweizer KMU aus jeder Branche. Sie können sich dafür keine Vollzeitstelle leisten, finden es aber sinnvoll, sich auf eine Krise vorzubereiten. Vielleicht wissen Sie schon länger, dass Sie etwas tun sollten, und hatten bisher einfach keine Zeit dafür. Oder Sie möchten anfangen, wissen aber nicht wo. Dann passen wir zusammen.</p>
+          <p class="audience-text">Schweizer KMU aus jeder Branche. Sie können sich dafür keine Vollzeitstelle leisten, finden es aber sinnvoll, sich auf eine Krise vorzubereiten. Vielleicht wissen Sie schon länger, dass Sie etwas tun sollten, und hatten bisher einfach keine Zeit dafür. Oder Sie möchten anfangen, wissen aber nicht wo.</p>
         </div>
       </div>
       <div class="split-main">
@@ -632,7 +550,7 @@
             <div class="step-code">01</div>
             <div>
               <h3>Erstgespräch</h3>
-              <p>30 bis 45 Minuten, kostenlos, per Telefon oder Video. Wir lernen Ihren Betrieb kennen und entscheiden gemeinsam, ob eine Zusammenarbeit sinnvoll ist.</p>
+              <p>Ein kostenloses Gespräch von 30 bis 45 Minuten, per Telefon oder Video. Wir lernen Ihren Betrieb kennen und schauen, ob eine Zusammenarbeit sinnvoll ist.</p>
             </div>
           </div>
           <div class="step">
@@ -653,14 +571,14 @@
             <div class="step-code">04</div>
             <div>
               <h3>Die Karte</h3>
-              <p>Wir schreiben auf, was wir gefunden haben, ergänzen unsere Empfehlungen und schicken Ihnen alles etwa eine Woche später, damit Sie es in Ruhe lesen können.</p>
+              <p>Wir schreiben auf, was wir gefunden haben, und ergänzen unsere Empfehlungen. Sie erhalten alles etwa eine Woche später, damit Sie es in Ruhe lesen können.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-code">05</div>
             <div>
               <h3>Entscheidungen</h3>
-              <p>Wir treffen uns nochmals für zwei bis drei Stunden, vor Ort oder per Video. Sie korrigieren die Karte. Dann gehen wir durch, was am wichtigsten ist, und Sie entscheiden, was Sie tun würden, wenn es ausfällt.</p>
+              <p>Wir treffen uns nochmals für zwei bis drei Stunden, vor Ort oder per Video. Sie korrigieren die Karte. Dann gehen wir durch, was am wichtigsten ist. Wir bringen Ideen mit, wie sich die offenen Punkte lösen lassen, und Sie entscheiden, was Sie tun würden.</p>
             </div>
           </div>
           <div class="step">
@@ -670,13 +588,20 @@
               <p>Wir halten Ihre Entscheidungen in einem kurzen Plan fest und schicken ihn Ihnen.</p>
             </div>
           </div>
+          <div class="step">
+            <div class="step-code">07</div>
+            <div>
+              <h3>Ein Anruf nach einem Monat</h3>
+              <p>Wir rufen Sie nach einem Monat an. Sie können Fragen stellen und erzählen, was Sie schon umgesetzt haben.</p>
+            </div>
+          </div>
         </div>
         <p class="after-steps">Wenn Sie möchten, kommen wir nach sechs Monaten oder einem Jahr wieder vorbei, oder wir führen eine Übung durch, um Ihren Plan zu testen.</p>
       </div>
     </div>
   </section>
 
-  <section class="on-navy" id="result">
+  <section class="on-cream" id="result">
     <div class="wrap">
       <div class="result-head">
         <p class="section-label">Was Sie bekommen</p>
@@ -684,7 +609,7 @@
       </div>
       <!-- Illustration: the map and the plan. The wide version shows on larger screens, the tall one on phones. -->
       <div class="map-panel">
-        <svg class="illo-map illo-map-wide" viewBox="0 0 1040 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein Betrieb in der Mitte, verbunden mit dem, wovon er abhängt: Personal, Strom, IT und Daten, Geld, Infrastruktur und Lieferanten. Die Verbindung zu den Lieferanten ist als ausgefallen markiert. Eine helle Linie beginnt nach dem Stoppzeichen und führt zu einem anderen Lieferanten mit einem Häkchen, beschriftet mit: Der Plan, was Sie stattdessen tun.">
+        <svg class="illo-map illo-map-wide" viewBox="0 0 1040 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein Betrieb in der Mitte, verbunden mit dem, wovon er abhängt: Personal, Strom, IT und Daten, Geld, Infrastruktur und Lieferanten. Die Verbindung zu den Lieferanten ist als ausgefallen markiert. Eine helle Linie beginnt nach dem Stoppzeichen und führt zu einem Auto mit einem Häkchen, beschriftet mit: Der Plan, was Sie stattdessen tun.">
           <rect x="0" y="0" width="1040" height="460" fill="#14293D"/>
           <circle cx="400" cy="236" r="86" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.42"/>
           <circle cx="400" cy="236" r="158" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.3"/>
@@ -754,10 +679,14 @@
           <circle cx="782.1" cy="244.8" r="4.62" fill="#1B2D42"/>
           <circle cx="770" cy="392" r="37" fill="#2E6FB2" opacity="0.25"/>
           <circle cx="770" cy="392" r="32" fill="#2E6FB2"/>
-          <rect x="749.1" y="381" width="26.4" height="18.7" fill="#FFFDF8" rx="2"/>
-          <path d="M775.5 386.5 L783.2 386.5 Q786.5 387.05 788.15 390.9 L790.9 395.3 L790.9 399.7 L775.5 399.7 Z" fill="#FFFDF8"/>
-          <circle cx="757.9" cy="400.8" r="4.62" fill="#FFFDF8"/>
-          <circle cx="782.1" cy="400.8" r="4.62" fill="#FFFDF8"/>
+          <path d="M756.8 390.9 L762.3 381 Q763.18 379.35 765.38 379.35 L776.05 379.35 Q778.25 379.35 779.46 381 L786.5 390.9 Z" fill="#FFFDF8"/>
+          <rect x="746.9" y="388.7" width="46.2" height="11.55" fill="#FFFDF8" rx="4.4"/>
+          <polygon points="760.54,388.48 764.06,382.21 769.78,382.21 769.78,388.48" fill="#2E6FB2"/>
+          <polygon points="772.2,388.48 772.2,382.21 776.6,382.21 781.22,388.48" fill="#2E6FB2"/>
+          <circle cx="757.35" cy="400.36" r="6.16" fill="#2E6FB2"/>
+          <circle cx="757.35" cy="400.36" r="4.73" fill="#FFFDF8"/>
+          <circle cx="782.65" cy="400.36" r="6.16" fill="#2E6FB2"/>
+          <circle cx="782.65" cy="400.36" r="4.73" fill="#FFFDF8"/>
           <circle cx="618" cy="236" r="19" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.4"/>
           <line x1="606.22" y1="247.78" x2="629.78" y2="224.22" stroke="#6B7480" stroke-width="2.6" stroke-linecap="round"/>
           <circle cx="797" cy="365" r="14" fill="#2E6FB2" stroke="#FFFFFF" stroke-width="2"/>
@@ -774,7 +703,7 @@
           <text x="816" y="392" font-size="17" font-weight="700" fill="#F7F4EC">Was Sie</text>
           <text x="816" y="413" font-size="17" font-weight="700" fill="#F7F4EC">stattdessen tun</text>
         </svg>
-        <svg class="illo-map illo-map-tall" viewBox="0 0 400 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein Betrieb in der Mitte, verbunden mit dem, wovon er abhängt: Personal, Strom, IT und Daten, Geld, Infrastruktur und Lieferanten. Die Verbindung zu den Lieferanten ist als ausgefallen markiert. Eine helle Linie beginnt nach dem Stoppzeichen und führt zu einem anderen Lieferanten mit einem Häkchen, beschriftet mit: Der Plan, was Sie stattdessen tun.">
+        <svg class="illo-map illo-map-tall" viewBox="0 0 400 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein Betrieb in der Mitte, verbunden mit dem, wovon er abhängt: Personal, Strom, IT und Daten, Geld, Infrastruktur und Lieferanten. Die Verbindung zu den Lieferanten ist als ausgefallen markiert. Eine helle Linie beginnt nach dem Stoppzeichen und führt zu einem Auto mit einem Häkchen, beschriftet mit: Der Plan, was Sie stattdessen tun.">
           <rect x="0" y="0" width="400" height="606" fill="#14293D"/>
           <circle cx="200" cy="262" r="72" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.42"/>
           <circle cx="200" cy="262" r="132" fill="none" stroke="#8FB8E0" stroke-width="1" opacity="0.3"/>
@@ -844,10 +773,14 @@
           <circle cx="106.78" cy="499.84" r="4.116" fill="#1B2D42"/>
           <circle cx="292" cy="492" r="35" fill="#2E6FB2" opacity="0.25"/>
           <circle cx="292" cy="492" r="30" fill="#2E6FB2"/>
-          <rect x="272.24" y="481.6" width="24.96" height="17.68" fill="#FFFDF8" rx="2"/>
-          <path d="M297.2 486.8 L304.48 486.8 Q307.6 487.32 309.16 490.96 L311.76 495.12 L311.76 499.28 L297.2 499.28 Z" fill="#FFFDF8"/>
-          <circle cx="280.56" cy="500.32" r="4.368" fill="#FFFDF8"/>
-          <circle cx="303.44" cy="500.32" r="4.368" fill="#FFFDF8"/>
+          <path d="M279.52 490.96 L284.72 481.6 Q285.552 480.04 287.632 480.04 L297.72 480.04 Q299.8 480.04 300.944 481.6 L307.6 490.96 Z" fill="#FFFDF8"/>
+          <rect x="270.16" y="488.88" width="43.68" height="10.92" fill="#FFFDF8" rx="4.16"/>
+          <polygon points="283.056,488.672 286.384,482.744 291.792,482.744 291.792,488.672" fill="#2E6FB2"/>
+          <polygon points="294.08,488.672 294.08,482.744 298.24,482.744 302.608,488.672" fill="#2E6FB2"/>
+          <circle cx="280.04" cy="499.904" r="5.824" fill="#2E6FB2"/>
+          <circle cx="280.04" cy="499.904" r="4.472" fill="#FFFDF8"/>
+          <circle cx="303.96" cy="499.904" r="5.824" fill="#2E6FB2"/>
+          <circle cx="303.96" cy="499.904" r="4.472" fill="#FFFDF8"/>
           <circle cx="200" cy="396" r="18" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.4"/>
           <line x1="188.84" y1="407.16" x2="211.16" y2="384.84" stroke="#6B7480" stroke-width="2.6" stroke-linecap="round"/>
           <circle cx="317" cy="467" r="13" fill="#2E6FB2" stroke="#FFFFFF" stroke-width="2"/>
@@ -869,7 +802,7 @@
         <div class="result-side">
           <div class="deliverable">
             <h3>Die Karte</h3>
-            <p>Sie zeigt, was weiterlaufen muss, wie lange es ausfallen darf und wovon es abhängt. Sie markiert alles, was Sie nicht schnell ersetzen könnten. Oft ist das eine Person, die als Einzige weiss, wie etwas funktioniert, oder eine Maschine oder ein Lieferant, die Sie nicht kurzfristig wechseln können. Sie listet die Lücken auf, die wir gefunden haben, wer sich bis wann darum kümmert und was wir empfehlen.</p>
+            <p>Sie zeigt, was weiterlaufen muss und wie lange es ausfallen darf. Sie zeigt auch, wovon es jeweils abhängt. Sie markiert alles, was Sie nicht schnell ersetzen könnten. Oft ist das eine Person, die als Einzige weiss, wie etwas funktioniert, oder eine Maschine oder ein Lieferant, die Sie nicht kurzfristig wechseln können. Sie listet die Lücken auf, die wir gefunden haben, jede mit einem Namen und einem Datum. Unsere Empfehlungen stehen am Schluss.</p>
           </div>
           <div class="deliverable">
             <h3>Der Plan</h3>
@@ -947,6 +880,104 @@
     </div>
   </section>
 
+  <section class="on-navy" id="name">
+    <div class="wrap">
+      <p class="section-label">Warum der Name</p>
+    </div>
+    <div class="wrap name-grid">
+      <div class="dict">
+        <p class="dict-word">Pes·si·mist</p>
+        <p class="dict-meta"><span>/pɛsiˈmɪst/</span><span class="dict-pos">Substantiv, maskulin</span></p>
+        <ol class="dict-senses">
+          <li><span class="dict-n">1</span><p>Jemand, der erwartet, dass etwas schiefgeht.</p></li>
+          <li><span class="dict-n">2</span><p><span class="dict-tag">unsere Definition</span> Jemand, der vorausdenkt, was schiefgehen könnte, und deshalb besser vorbereitet ist.</p></li>
+        </ol>
+      </div>
+      <div>
+        <p class="lede">Schon seit ihrer Kindheit wird Caroline Pessimistin genannt, weil sie überall Risiken sieht. Und es stimmt, sie sieht viele: Wo Sie einen Firmenapéro sehen, sieht sie eine kollektive Lebensmittelvergiftung. Aber sie denkt über die Risiken nach und plant voraus, und wenn dann etwas passiert, ist sie besser vorbereitet.</p>
+        <p class="lede">Business Continuity Management wendet dasselbe Vorgehen auf einen Betrieb an: Man analysiert im Voraus die Szenarien und die möglichen Lösungen, damit man bereit ist, wenn etwas ausfällt.</p>
+        <p class="lede">Grosse Firmen haben dafür ganze Abteilungen. Aber viele kleine und mittlere Unternehmen haben diese Kompetenzen nicht im Haus. Eine Pessimistin zu mieten ist die zweitbeste Lösung: ein Blick von aussen, der Ihnen hilft zu analysieren, was schiefgehen könnte, bevor es passiert, und einen Weg zu finden, damit umzugehen.</p>
+      </div>
+    </div>
+    <!-- Illustration: the cloud. The wide version shows on larger screens, the compact one on phones. -->
+    <div class="wrap">
+      <svg class="illo illo-cloud illo-cloud-wide" viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein sonniger Tag. Eine Person steht unter einem aufgespannten Regenschirm, eine andere geht ohne Schirm vorbei. Weit rechts am Himmel hängt eine einzelne kleine Wolke.">
+        <g fill="none" stroke="#8FB8E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="40" y1="250" x2="1000" y2="250"/>
+          <circle cx="520" cy="64" r="22"/>
+          <line x1="552" y1="64" x2="562" y2="64"/>
+          <line x1="478" y1="64" x2="488" y2="64"/>
+          <line x1="520" y1="22" x2="520" y2="32"/>
+          <line x1="520" y1="96" x2="520" y2="106"/>
+          <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
+          <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
+          <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
+          <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
+          <path d="M176 112 Q224 52 272 112"/>
+          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
+          <line x1="224" y1="74" x2="224" y2="82"/>
+          <line x1="224" y1="112" x2="224" y2="186"/>
+          <circle cx="200" cy="150" r="11" fill="#14293D"/>
+          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#14293D"/>
+          <line x1="192" y1="222" x2="192" y2="250"/>
+          <line x1="208" y1="222" x2="208" y2="250"/>
+          <line x1="211" y1="174" x2="224" y2="186"/>
+          <circle cx="420" cy="160" r="11"/>
+          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
+          <line x1="414" y1="220" x2="411" y2="250"/>
+          <line x1="426" y1="220" x2="431" y2="250"/>
+          <line x1="411" y1="184" x2="403" y2="206"/>
+          <line x1="429" y1="184" x2="438" y2="205"/>
+        </g>
+        <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="236" y1="144" x2="880" y2="92" stroke-width="1.5" stroke-dasharray="2 9" opacity="0.45"/>
+          <circle cx="931" cy="86" r="42" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="931" cy="86" r="64" stroke-width="1.5" opacity="0.25"/>
+          <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#26425F"/>
+        </g>
+      </svg>
+      <svg class="illo illo-cloud illo-cloud-compact" viewBox="150 0 570 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein sonniger Tag. Eine Person steht unter einem aufgespannten Regenschirm, eine andere geht ohne Schirm vorbei. Weit rechts am Himmel hängt eine einzelne kleine Wolke.">
+        <g fill="none" stroke="#8FB8E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="160" y1="250" x2="710" y2="250"/>
+          <g transform="translate(-90 0)">
+            <circle cx="520" cy="64" r="22"/>
+            <line x1="552" y1="64" x2="562" y2="64"/>
+            <line x1="478" y1="64" x2="488" y2="64"/>
+            <line x1="520" y1="22" x2="520" y2="32"/>
+            <line x1="520" y1="96" x2="520" y2="106"/>
+            <line x1="542.6" y1="41.4" x2="549.7" y2="34.3"/>
+            <line x1="497.4" y1="41.4" x2="490.3" y2="34.3"/>
+            <line x1="542.6" y1="86.6" x2="549.7" y2="93.7"/>
+            <line x1="497.4" y1="86.6" x2="490.3" y2="93.7"/>
+          </g>
+          <path d="M176 112 Q224 52 272 112"/>
+          <path d="M176 112 Q188 102 200 112 Q212 102 224 112 Q236 102 248 112 Q260 102 272 112"/>
+          <line x1="224" y1="74" x2="224" y2="82"/>
+          <line x1="224" y1="112" x2="224" y2="186"/>
+          <circle cx="200" cy="150" r="11" fill="#14293D"/>
+          <path d="M188 168 Q200 162 212 168 L218 222 L182 222 Z" fill="#14293D"/>
+          <line x1="192" y1="222" x2="192" y2="250"/>
+          <line x1="208" y1="222" x2="208" y2="250"/>
+          <line x1="211" y1="174" x2="224" y2="186"/>
+          <circle cx="420" cy="160" r="11"/>
+          <path d="M410 178 Q420 173 430 178 L432 220 L408 220 Z"/>
+          <line x1="414" y1="220" x2="411" y2="250"/>
+          <line x1="426" y1="220" x2="431" y2="250"/>
+          <line x1="411" y1="184" x2="403" y2="206"/>
+          <line x1="429" y1="184" x2="438" y2="205"/>
+        </g>
+        <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="236" y1="144" x2="582" y2="92" stroke-width="2" stroke-dasharray="2 9" opacity="0.45"/>
+          <g transform="translate(-300 0)">
+            <circle cx="931" cy="86" r="42" stroke-width="2" opacity="0.5"/>
+            <circle cx="931" cy="86" r="64" stroke-width="2" opacity="0.25"/>
+            <path d="M908 98 a12 12 0 0 1 4 -23 a16 16 0 0 1 30 -4 a15 15 0 0 1 12 27 Z" fill="#26425F"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
   <section class="on-cream" id="about">
     <div class="wrap split about-grid">
       <div class="split-side">
@@ -973,9 +1004,9 @@
         <div class="hero-cta">
           <!-- Booking: Proton Calendar booking page -->
           <a class="btn btn-light" href="https://calendar.proton.me/bookings#xH71gNPdXN2kOz_np74DmZO-lDeOeXQb2gTY-iMKPg4=" target="_blank" rel="noopener">Erstgespräch buchen</a>
-          <a class="btn btn-outline-light" href="mailto:info@rentapessimist.ch">E-Mail schreiben</a>
+          <a class="btn btn-outline-light" href="mailto:rentapessimist@proton.me">E-Mail schreiben</a>
         </div>
-        <p class="contact-meta">info@rentapessimist.ch · Mit Sitz in der Schweiz · Arbeitssprachen DE / FR / EN</p>
+        <p class="contact-meta">rentapessimist@proton.me · Mit Sitz in der Schweiz · Arbeitssprachen DE / FR / EN</p>
       </div>
     </div>
   </section>
