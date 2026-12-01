@@ -86,13 +86,26 @@
     font-family:var(--mono);font-size:13.5px;font-weight:500;color:#FFFFFF;
     letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
   }
-  .header-link{
-    font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted-on-navy);
-    letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
-    transition:color .15s ease;
+  .site-nav{display:flex;align-items:center;gap:24px;margin-left:auto;}
+  .site-nav a{
+    font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted-on-navy);
+    letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+    padding:5px 0;border-bottom:1px solid transparent;
+    transition:color .15s ease,border-color .15s ease;
   }
-  .header-link:hover{color:#fff;}
-  .header-nav{display:flex;align-items:center;gap:24px;}
+  .site-nav a:hover{color:#fff;}
+  .site-nav a[aria-current="true"]{color:#fff;border-bottom-color:var(--blue-soft);}
+  .header-tools{display:flex;align-items:center;gap:18px;margin-left:12px;}
+  .menu-btn{
+    display:none;align-items:center;gap:9px;cursor:pointer;
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    color:#fff;background:transparent;border:1px solid var(--navy-line);border-radius:7px;padding:8px 12px;
+    transition:border-color .15s ease;
+  }
+  .menu-btn:hover{border-color:var(--blue-soft);}
+  .menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+  .menu-icon{position:relative;width:14px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;}
+  .menu-icon::before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-0.75px;border-top:1.5px solid currentColor;}
   .lang{display:flex;gap:12px;}
   .lang a{
     font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:0.08em;
@@ -142,7 +155,7 @@
   .hero .wrap > *:nth-child(4){animation-delay:.24s;}
 
   /* ---------- alternating sections ---------- */
-  section{padding:104px 0;}
+  section{padding:104px 0;scroll-margin-top:24px;}
   .on-cream{background:var(--cream);color:var(--ink);}
   .on-navy{background:var(--navy);color:#fff;}
   .section-label{
@@ -308,6 +321,8 @@
   .contact-actions{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start;}
   .contact-actions .hero-cta{margin-top:0;}
   .contact-meta{font-family:var(--mono);font-size:13px;color:var(--muted-on-navy);letter-spacing:0.04em;}
+  .contact-meta a{color:#fff;text-decoration:underline;text-decoration-color:var(--blue-soft);text-underline-offset:4px;}
+  .contact-meta a:hover{color:var(--blue-soft);}
 
   footer{
     background:var(--navy-deep);padding:30px 0 44px;
@@ -358,6 +373,19 @@
   .will-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
   .will-reveal.revealed{opacity:1;transform:none;}
 
+  @media (max-width:1100px){
+    .header-tools{margin-left:auto;}
+    .js .menu-btn{display:inline-flex;}
+    .site-nav{
+      order:3;flex-basis:100%;margin:0;flex-direction:column;align-items:stretch;gap:0;
+      border-top:1px solid var(--navy-line);margin-top:4px;
+    }
+    .js .site-nav{display:none;}
+    .js .site-nav.open{display:flex;}
+    .site-nav a{padding:14px 0;font-size:13px;border-bottom:1px solid var(--navy-line);}
+    .site-nav a:last-child{border-bottom:0;padding-bottom:4px;}
+    .site-nav a[aria-current="true"]{border-bottom-color:var(--navy-line);}
+  }
   @media (max-width:900px){
     .sonar{display:none;}
     .split-side,.result-side{max-width:none;}
@@ -365,7 +393,9 @@
   @media (max-width:720px){
     .wrap{padding:0 24px;}
     .wordmark{font-size:12.5px;letter-spacing:0.1em;}
-    .header-nav{gap:16px;}
+    .header-tools{gap:14px;}
+    .header-inner{padding-top:14px;padding-bottom:14px;}
+    section{scroll-margin-top:40px;}
     .lang{gap:9px;}
     .hero{padding:78px 0 70px;}
     section{padding:68px 0;}
@@ -391,16 +421,24 @@
     .limits-row{margin-top:48px;}
   }
 </style>
+<script>document.documentElement.className='js';</script>
 </head>
 <body>
 
 <header>
   <div class="wrap header-inner">
     <a class="wordmark" href="#top">Rent&nbsp;a&nbsp;Pessimist</a>
-    <nav class="header-nav" aria-label="Sprache und Kontakt">
-      <div class="lang"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="de" lang="de" aria-current="page">DE</a><a href="../fr/" hreflang="fr" lang="fr">FR</a></div>
-      <a class="header-link" href="#contact">Kontakt</a>
+    <nav class="site-nav" id="site-nav" aria-label="Bereiche">
+      <a href="#questions">Fragen</a>
+      <a href="#how">So läuft es ab</a>
+      <a href="#result">Was Sie bekommen</a>
+      <a href="#name">Warum der Name</a>
+      <a href="#contact">Kontakt</a>
     </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="Sprache"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="de" lang="de" aria-current="page">DE</a><a href="../fr/" hreflang="fr" lang="fr">FR</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menü</button>
+    </div>
   </div>
 </header>
 
@@ -1006,7 +1044,7 @@
           <a class="btn btn-light" href="https://calendar.proton.me/bookings#xH71gNPdXN2kOz_np74DmZO-lDeOeXQb2gTY-iMKPg4=" target="_blank" rel="noopener">Erstgespräch buchen</a>
           <a class="btn btn-outline-light" href="mailto:info@rentapessimist.ch">E-Mail schreiben</a>
         </div>
-        <p class="contact-meta">info@rentapessimist.ch · Mit Sitz in der Schweiz · Arbeitssprachen DE / FR / EN</p>
+        <p class="contact-meta"><a href="mailto:info@rentapessimist.ch">info@rentapessimist.ch</a> · Mit Sitz in der Schweiz · Arbeitssprachen DE / FR / EN</p>
       </div>
     </div>
   </section>
@@ -1021,6 +1059,35 @@
 </footer>
 
 <script>
+(function(){
+  var nav=document.getElementById('site-nav');
+  var btn=document.querySelector('.menu-btn');
+  if(!nav||!btn)return;
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  }
+  btn.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}
+  });
+  if(!('IntersectionObserver' in window))return;
+  var links={};
+  nav.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var link=links[entry.target.id];
+      if(!link)return;
+      if(entry.isIntersecting){link.setAttribute('aria-current','true');}
+      else{link.removeAttribute('aria-current');}
+    });
+  },{rootMargin:'-45% 0px -54% 0px'});
+  Object.keys(links).forEach(function(id){
+    var sec=document.getElementById(id);
+    if(sec)spy.observe(sec);
+  });
+})();
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
